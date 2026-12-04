@@ -12,7 +12,8 @@ val androidApiJar = tasks.register<Jar>("androidApiJar") {
     archiveFileName.set("android-api.jar")
     if (androidJar != null) from(zipTree(androidJar)) { include("android/**") }
 }
-val androidApi = System.getenv("AM_ANDROID_API")?.let { files(it) } ?: files(layout.buildDirectory.file("android-api/android-api.jar")).builtBy(androidApiJar)
+val preBuiltAndroidApi = layout.projectDirectory.file("../gradle/android-api/android-api.jar").takeIf { it.asFile.exists() }
+val androidApi = preBuiltAndroidApi?.let { files(it) } ?: System.getenv("AM_ANDROID_API")?.let { files(it) } ?: files(layout.buildDirectory.file("android-api/android-api.jar")).builtBy(androidApiJar)
 
 kotlin {
     jvmToolchain(21)

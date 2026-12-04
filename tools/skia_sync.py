@@ -7,6 +7,9 @@ skia = os.path.abspath(sys.argv[1])
 skip = {'angle2', 'dawn', 'swiftshader', 'emsdk', 'd3d12allocator', 'vello', 'perfetto', 'partition_alloc',
         'libjxl', 'highway', 'libavif', 'libgav1', 'imgui', 'unicodetools', 'icu4x', 'oboe', 'vulkan-deps',
         'vulkan-tools', 'jinja2', 'markupsafe', 'egl-registry', 'opengl-registry', 'abseil-cpp'}
+# AM_SKIA_DEPS names back ends the host needs that are otherwise left out; the Windows desktop build draws with
+# Direct3D 12, whose Skia memory allocator comes from d3d12allocator.
+skip -= {d for d in os.environ.get('AM_SKIA_DEPS', '').replace(' ', '').split(',') if d}
 scope = {}
 with open(os.path.join(skia, "DEPS")) as f:
     exec('def Var(x): return vars[x]\n' + f.read(), scope)

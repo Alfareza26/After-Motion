@@ -101,7 +101,9 @@ int rnn_autocorr(
    int fastN=n-lag;
    int shift;
    const opus_val16 *xptr;
-   opus_val16 xx[n];
+   /* MSVC doesn't support C99 VLAs - use heap allocation instead */
+   opus_val16 *xx = (opus_val16*)malloc(n * sizeof(opus_val16));
+   if (!xx) return -1;
    celt_assert(n>0);
    celt_assert(overlap>=0);
    if (overlap == 0)
@@ -168,5 +170,6 @@ int rnn_autocorr(
    }
 #endif
 
+   free(xx);
    return shift;
 }

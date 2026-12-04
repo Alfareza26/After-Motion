@@ -1,0 +1,65 @@
+# Skia GN args for Windows Desktop D3D12 / OpenGL build
+# Build output goes to out/win-x64
+
+target_os = "win"
+target_cpu = "x64"
+is_debug = false
+is_official_build = true
+is_component_build = false
+
+# GPU backends: D3D12 primary, GL fallback
+skia_use_direct3d = true
+skia_use_opengl = true
+skia_use_vulkan = false
+skia_use_dawn = false
+
+# Enable Ganesh but not Graphite
+skia_enable_ganesh = true
+skia_enable_graphite = false
+
+# Disable unused backends
+skia_use_daw = false
+skia_enable_tools = false
+skia_enable_pdf = false
+
+# Skia features
+skia_use_system_expat = false
+skia_use_system_freetype2 = false
+skia_use_system_harfbuzz = false
+skia_use_system_icu = false
+skia_use_system_libjpeg_turbo = false
+skia_use_system_libpng = false
+skia_use_system_libwebp = false
+skia_use_system_zlib = false
+skia_use_system_spirv = false
+
+# Optional features disabled for desktop
+skia_use_piex = false
+skia_use_libavif = false
+skia_use_libjxl_decode = false
+skia_use_perfetto = false
+skia_enable_skottie = false
+skia_use_icu = true
+skia_use_harfbuzz = true
+skia_enable_skshaper = true
+skia_enable_skparagraph = true
+skia_enable_threadlocal_strikecache = true
+
+# D3D12 specific
+skia_enable_d3d12_ma = true
+skia_enable_direct3d_debug_layer = false
+
+# Compiler flags for AMD Zen 2 (Ryzen 5 4650U)
+extra_cflags = [ "/O2", "/arch:AVX2", "/favor:AMD64", "/GL", "/Gy" ]
+extra_cflags_cc = [ "/O2", "/arch:AVX2", "/favor:AMD64", "/GL", "/Gy" ]
+extra_asmflags = [ "/O2" ]
+
+# Linker flags
+linker_flags = [ "/LTCG", "/OPT:REF", "/OPT:ICF" ]
+
+# MSVC runtime
+use_multi_threaded_dll = true
+
+# Windows SDK detection
+win_sdk_version = ""
+win_vc = ""

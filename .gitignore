@@ -51,3 +51,31 @@ Thumbs.db
 /docs/THEMES.md
 /third_party/gn-src/
 docs/REAL_3D.md
+
+# ============ Deliverable & binary besar (jangan commit ke GitHub) ============
+# GitHub menolak file >100 MB — MSI di dist/ berukuran ~146 MB
+/dist/
+*.msi
+*.exe
+*.zip
+# SDK Android hasil unduhan (android.jar 25 MB, bisa diunduh ulang)
+/gradle/android-sdk/
+# Jar stub yang dihasilkan build/create_android_api.bat
+/gradle/android-api/
+# Binary GN prebuilt
+/third_party/gn-prebuilt.exe
+
+# ============ Intermediates build native (kalau keluar dari build/) ============
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# ============ Sisa kerja sementara / percobaan ============
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+/CLEANUP_REPORT.md
+# Skrip stub usang (build.gradle.kts kini membuat android-api.jar otomatis)
+/gradle/create_android_api.bat
+~$*
